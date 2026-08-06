@@ -1,5 +1,5 @@
 import type { PluginViewProps } from "mo-sdk";
-import { useEffect, useState, useRef } from "react"; 
+import { useEffect, useState, useRef } from "react";
 
 const SYNC_TOLERANCE = 100;
 
@@ -14,6 +14,11 @@ export function CameraView({ controls, context }: PluginViewProps) {
     const getDisplayName = (filePath: string): string => {
         const fileName = filePath.split(/[\/\\]/).pop() || 'Camera Recorging';
         return fileName.replace(/\.[^/.]+$/, "");
+    };
+
+    const getFileUrl = (filePath: string): string => {
+        const normalizedPath = filePath.replace(/\\/g, '/').replace(/^\/+/, '');
+        return `file:///${normalizedPath}`;
     };
 
     useEffect(() => {
@@ -131,7 +136,7 @@ export function CameraView({ controls, context }: PluginViewProps) {
             }}>
                 <video
                     ref={videoRef}
-                    src={`file:///${context.filePath.replace(/\\/g, '/')}`}
+                    src={getFileUrl(context.filePath)}
                     style={{
                         maxWidth: '100%',
                         maxHeight: '100%',

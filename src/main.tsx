@@ -13,7 +13,7 @@ export default class CameraPlayback extends PlaybackPlugin {
     }
 
     validExtensions() {
-        return ["mp4", "avi", "mov", "mkv", "webm", "m4v"];
+        return ["mp4", "webm"];
     }
 
     validateCaptureDescriptor( descriptor: Record<string, unknown> | null ): boolean {

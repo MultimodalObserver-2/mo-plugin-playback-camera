@@ -20,6 +20,10 @@ function CameraView({
     const fileName = filePath.split(/[\/\\]/).pop() || "Camera Recorging";
     return fileName.replace(/\.[^/.]+$/, "");
   };
+  const getFileUrl = (filePath) => {
+    const normalizedPath = filePath.replace(/\\/g, "/").replace(/^\/+/, "");
+    return `file:///${normalizedPath}`;
+  };
   useEffect(() => {
     timeMsRef.current = timeMs;
   }, [timeMs]);
@@ -121,7 +125,7 @@ function CameraView({
       },
       children: /* @__PURE__ */ jsx$2("video", {
         ref: videoRef,
-        src: `file:///${context.filePath.replace(/\\/g, "/")}`,
+        src: getFileUrl(context.filePath),
         style: {
           maxWidth: "100%",
           maxHeight: "100%",
@@ -187,7 +191,7 @@ class CameraPlayback extends PlaybackPlugin {
     return /* @__PURE__ */ jsx(CameraPreview, {});
   }
   validExtensions() {
-    return ["mp4", "avi", "mov", "mkv", "webm", "m4v"];
+    return ["mp4", "webm"];
   }
   validateCaptureDescriptor(descriptor) {
     if (!descriptor) return true;

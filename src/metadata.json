@@ -2,7 +2,7 @@
     "id": "camera-playback",
     "name": "Camera Playback",
     "description": "A plugin that playbacks camera recordings with precise time synchronization.",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "publisher": {
         "id": "interaction-lab",
         "name": "InTeractiOn Lab",
